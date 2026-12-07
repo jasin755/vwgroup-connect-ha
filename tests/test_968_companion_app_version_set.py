@@ -26,6 +26,7 @@ def test_accepts_4_3_2_and_internal_version_strings() -> None:
     assert ch._decide_version_ok("3.64.0") is True
     assert ch._decide_version_ok("3.63.2") is True
     assert ch._decide_version_ok("4.2.1") is True  # backward compatibility
+    assert ch._decide_version_ok("4.10.1") is True
 
 
 def test_rejects_a_genuinely_unknown_version() -> None:

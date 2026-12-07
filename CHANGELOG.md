@@ -42,6 +42,10 @@ Versioning: [Semantic Versioning 2.0.0](https://semver.org/)
 
 ## [Unreleased]
 
+### Fixed
+- **Commands work again with Volkswagen app 4.10.1.** The app updated itself to 4.10.1 on the companion phone, and the version check then blocked every command (climate, charging, lock) with "writes are disabled … 4.10.1". Overview reads still matched on 4.10.1, so 4.10.1 is now an accepted version. Controls are still found by resource-id or text before any tap, so if one moved the command fails with an error instead of tapping the wrong place.
+- **The parking position is read again with Volkswagen app 4.10.1.** The map button that centres the car is now labelled "Vehicle location" instead of "Find vehicle", so the GPS read timed out waiting for the map and the position stayed at the last value. Both labels are accepted. Verified on a Pixel 4a with 4.10.1: overview, charging detail, climate, vehicle settings, health and the shared position all read in one poll.
+
 ### Changed
 - **A refresh restarts the poll interval.** After a manual refresh (or the refresh that follows a command) the next background poll is due a full interval later instead of at the old tick, so a refresh just before the scheduled poll no longer causes a second read a minute later.
 - **A manual refresh also re-reads the companion detail screens and GPS.** The Refresh button and the `refresh_vehicle` / `refresh_cloud_cache` services now make the 15-min detail/GPS read due immediately and restart its cadence from that read. Before, a manual refresh re-read only the app overview, so the parking position could stay up to 15–20 min old (for example still "home" after parking elsewhere). Background polls keep the 15-min cadence. No Android Agent update is required.

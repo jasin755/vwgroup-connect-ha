@@ -163,6 +163,17 @@ def test_map_candidate_uses_actual_map_and_sheet_geometry(
     assert centered_vehicle_marker_point(nodes) == (width // 2, (top + panel_y) // 2)
 
 
+def test_map_candidate_accepts_vehicle_location_button_of_app_4_10_1() -> None:
+    # We Connect 4.10.1 renamed "Find vehicle" (bounds from the live Pixel 4a map).
+    nodes = parse_ui_dump(window(
+        node(**{"content-desc": "Google Map", "clickable": "true", "bounds": "[0,0][1080,2151]"})
+        + node(**{"content-desc": "Vehicle location", "bounds": "[949,1394][1005,1450]"})
+        + node(**{"content-desc": "Bottom sheet collapsed", "bounds": "[0,1674][1080,1721]"}),
+        1080, 2340,
+    ))
+    assert centered_vehicle_marker_point(nodes) == (540, 837)
+
+
 @pytest.mark.parametrize("sheet", [
     "", node(**{"content-desc": "Bottom sheet expanded", "bounds": "[0,800][720,830]"}),
     node(**{"content-desc": "Bottom sheet collapsed", "bounds": "[400,800][720,830]"}),
