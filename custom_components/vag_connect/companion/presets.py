@@ -202,7 +202,11 @@ _VW = BrandPreset(
     # widening, not a selector rewrite. Accept the Play "4.3.2" and the internal
     # versionName forms ("3.64.0" / "3.63.2") that report the same UI, so a patch
     # bump no longer re-quarantines readers.
-    verified_app_version=("4.3.2", "3.64.0", "3.63.2", "4.2.1"),
+    # 4.10.1 (2026-12-07): the overview resource-ids still resolve on the live
+    # app (SoC, range and charging state keep reading). The driver taps only
+    # elements it finds by resource-id/text and re-checks them before tapping,
+    # so a moved control fails with "could not find …" instead of a stray tap.
+    verified_app_version=("4.10.1", "4.3.2", "3.64.0", "3.63.2", "4.2.1"),
     driver="volkswagen_4_3_2",
     # v2.26.0 — READ vocabulary re-grounded against ckomma/charge-app-connector-vw
     # (real-device VW app 4.2.x). The old words ("Ladezustand", "Reichweite",
