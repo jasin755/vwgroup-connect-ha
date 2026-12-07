@@ -12,6 +12,7 @@ from typing import Any
 from .screen import UiNode, parse_ui_dump
 from .transport import CompanionAutomationPaused, CompanionTransportError, NetworkAdbTransport
 from .vw_screen import (
+    FIND_VEHICLE_DESC,
     charge_limit_gesture,
     find_by_desc,
     find_by_label,
@@ -398,7 +399,7 @@ class VolkswagenAppDriver:
             validate_screen=lambda current: map_details_close(current) is not None,
         )
         return await self._wait_for_nodes(
-            lambda current: find_by_desc(current, r"^Find vehicle$") is not None
+            lambda current: find_by_desc(current, FIND_VEHICLE_DESC) is not None
             and find_by_desc(current, r"^Close details view$") is None
             and find_by_text(current, r"^Share$") is None,
             reason="map details card to close",
@@ -411,7 +412,7 @@ class VolkswagenAppDriver:
             raise CompanionTransportError("Volkswagen app: vehicle name unavailable; cannot verify map card")
         await self._tap_rid(nodes, "cat_nav_map_tab_navigation")
         map_nodes = await self._wait_for_nodes(
-            lambda current: find_by_desc(current, r"^Find vehicle$") is not None,
+            lambda current: find_by_desc(current, FIND_VEHICLE_DESC) is not None,
             reason="vehicle map",
         )
         vehicle_card: list[UiNode] | None = None
@@ -422,7 +423,7 @@ class VolkswagenAppDriver:
             # by a previous attempt hides the marker. Always start from a map
             # without any details card and select the centred marker afresh.
             map_nodes = await self._close_map_card(map_nodes)
-            await self._tap_desc(map_nodes, r"^Find vehicle$")
+            await self._tap_desc(map_nodes, FIND_VEHICLE_DESC)
             # Map camera animation is not represented in accessibility node
             # bounds. After the car moved far away, the camera may still show
             # the old parking place (often a charger POI) when the first wait

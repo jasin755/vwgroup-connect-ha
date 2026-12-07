@@ -96,6 +96,11 @@ def vertical_scroll_gesture(nodes: list[UiNode]) -> tuple[int, int, int, int] | 
     return (x, start, x, end) if start > end else None
 
 
+# The map button that centres the car: "Find vehicle" up to 4.3.2,
+# "Vehicle location" from 4.10.1.
+FIND_VEHICLE_DESC = r"^(?:Find vehicle|Vehicle location)$"
+
+
 def overview_vehicle_name(nodes: list[UiNode]) -> str | None:
     """Read the selected car name, including dots in models such as ID.3."""
     header = find_by_desc(nodes, r"^Your vehicle:")
@@ -113,7 +118,7 @@ def centered_vehicle_marker_point(nodes: list[UiNode]) -> tuple[int, int] | None
     sharing its coordinates. No Pixel resolution or fixed percentage is used.
     """
     map_node = find_by_desc(nodes, r"^Google Map$")
-    find_vehicle = find_by_desc(nodes, r"^Find vehicle$")
+    find_vehicle = find_by_desc(nodes, FIND_VEHICLE_DESC)
     sheet = find_by_desc(nodes, r"^Bottom sheet collapsed$")
     if (map_node is None or map_node.bounds is None or find_vehicle is None
             or sheet is None or sheet.bounds is None
@@ -163,7 +168,7 @@ def map_details_close(nodes: list[UiNode]) -> UiNode | None:
     map_node = find_by_desc(nodes, r"^Google Map$")
     sheet = find_by_desc(nodes, r"^Bottom sheet (?:collapsed|expanded)$")
     if (close is None or close.bounds is None or map_node is None
-            or find_by_desc(nodes, r"^Find vehicle$") is None
+            or find_by_desc(nodes, FIND_VEHICLE_DESC) is None
             or sheet is None or sheet.bounds is None
             or close.bounds[1] < sheet.bounds[1]):
         return None
